@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "fugumod",
+  "version": "${version}",
+  "name": "Fugu Mod",
+  "description": "フグを練習しながら捌き、てっさ（フグ刺し）や毒袋を手に入れるMODです。",
+  "authors": [
+    "QuQuLa89"
+  ],
+  "contact": {
+    "sources": "https://github.com/QuQuLa89/fugu-mod"
+  },
+  "license": "MIT",
+  "icon": "assets/fugumod/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.ququla89.fugumod.FuguMod"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

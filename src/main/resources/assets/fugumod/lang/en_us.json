@@ -1,0 +1,15 @@
+{
+  "item.fugumod.fugu_knife": "Fugu Knife",
+  "item.fugumod.fugu_sashimi": "Fugu Sashimi",
+  "item.fugumod.ruined_pufferfish": "Ruined Pufferfish",
+  "item.fugumod.pufferfish_toxin_sac": "Pufferfish Toxin Sac",
+  "block.fugumod.cutting_board": "Cutting Board",
+  "tooltip.fugumod.fugu_knife": "Right-click with a pufferfish in offhand, or use on a Cutting Board",
+  "tooltip.fugumod.pufferfish_toxin_sac": "Contains deadly toxin. Brew with an Awkward Potion for Poison",
+  "message.fugumod.fillet_success": "Cleanly filleted! Skill %s/%s (%s%% success)",
+  "message.fugumod.fillet_fail": "Nick! You got poisoned! Skill %s/%s (next %s%%)",
+  "message.fugumod.mastered": "Master Fugu Chef! You will never fail again! (100% success)",
+  "message.fugumod.no_pufferfish": "You need a pufferfish in your inventory",
+  "command.fugumod.skill_get": "Current Fugu fillet skill: %s/%s (%s%% success)",
+  "command.fugumod.skill_set": "Set Fugu fillet skill to %s/%s (%s%% success)"
+}

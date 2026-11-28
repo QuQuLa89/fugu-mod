@@ -1,0 +1,15 @@
+{
+  "item.fugumod.fugu_knife": "ふぐ包丁",
+  "item.fugumod.fugu_sashimi": "てっさ（フグ刺し）",
+  "item.fugumod.ruined_pufferfish": "失敗したフグの切り身",
+  "item.fugumod.pufferfish_toxin_sac": "フグの毒袋",
+  "block.fugumod.cutting_board": "まな板",
+  "tooltip.fugumod.fugu_knife": "オフハンドにフグを持って右クリック、またはまな板を右クリックして捌く",
+  "tooltip.fugumod.pufferfish_toxin_sac": "猛毒を含む部位。醸造台で奇妙なポーションから毒のポーションを作れる",
+  "message.fugumod.fillet_success": "見事にフグを捌いた！ 熟練度 %s/%s（成功率 %s%%）",
+  "message.fugumod.fillet_fail": "失敗して毒にあたった！ 熟練度 %s/%s（次回成功率 %s%%）",
+  "message.fugumod.mastered": "免許皆伝！ もうフグの毒にあたらない！（成功率 100%）",
+  "message.fugumod.no_pufferfish": "インベントリにフグがありません",
+  "command.fugumod.skill_get": "現在のフグ捌き熟練度: %s/%s（成功率 %s%%）",
+  "command.fugumod.skill_set": "フグ捌き熟練度を %s/%s（成功率 %s%%）に設定しました"
+}
