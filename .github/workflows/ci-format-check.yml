@@ -1,0 +1,52 @@
+name: CI Format & PR Check
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+    branches: [main, master]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  format-and-json-check:
+    name: Resource JSON & Java Style Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Validate JSON resources and Java formatting
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          errors = []
+          for p in sorted(Path("src").rglob("*.json")):
+              try:
+                  json.loads(p.read_text(encoding="utf-8"))
+              except Exception as exc:
+                  errors.append(f"{p}: invalid JSON ({exc})")
+
+          for p in sorted(Path("src").rglob("*.java")):
+              text = p.read_text(encoding="utf-8")
+              if "\t" in text:
+                  errors.append(f"{p}: tab character found (use 4 spaces)")
+              if text and not text.endswith("\n"):
+                  errors.append(f"{p}: missing trailing newline")
+
+          if errors:
+              raise SystemExit("\n".join(errors))
+          print("All JSON resources and Java source style checks passed.")
+          PY
+
+  pr-title:
+    name: Conventional Commits PR Title Check
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: amannn/action-semantic-pull-request@v6
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
