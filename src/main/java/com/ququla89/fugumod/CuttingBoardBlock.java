@@ -43,6 +43,9 @@ public class CuttingBoardBlock extends Block {
         if (!stack.is(ModItems.FUGU_KNIFE)) {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
+        if (player.getCooldowns().isOnCooldown(stack.getItem())) {
+            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        }
         if (FuguFilletService.tryFillet(level, player, hand, true)) {
             return ItemInteractionResult.sidedSuccess(level.isClientSide);
         }

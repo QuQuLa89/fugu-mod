@@ -18,7 +18,7 @@ import net.minecraft.world.level.Level;
  * ふぐ包丁とまな板ブロックで共通利用するフグ捌き処理。
  */
 public final class FuguFilletService {
-    private static final int COOLDOWN_TICKS = 10;
+    static final int COOLDOWN_TICKS = 10;
     private static final int FAIL_POISON_DURATION_TICKS = 60;
 
     private FuguFilletService() {
@@ -33,6 +33,9 @@ public final class FuguFilletService {
     public static boolean tryFillet(Level level, Player player, InteractionHand knifeHand, boolean searchWholeInventory) {
         ItemStack knifeStack = player.getItemInHand(knifeHand);
         if (!knifeStack.is(ModItems.FUGU_KNIFE)) {
+            return false;
+        }
+        if (player.getCooldowns().isOnCooldown(knifeStack.getItem())) {
             return false;
         }
 
